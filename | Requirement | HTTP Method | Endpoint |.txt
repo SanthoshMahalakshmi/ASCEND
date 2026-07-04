@@ -1,0 +1,11 @@
+| Requirement           | HTTP Method | Endpoint                | Why?                             |
+| --------------------- | ----------- | ----------------------- | -------------------------------- |
+| Register User         | POST        | `/users/register`       | Create a new user                |
+| Login                 | POST        | `/login`                | Send credentials to authenticate |
+| View Profile          | GET         | `/profile`              | Read user information            |
+| Create Habit          | POST        | `/habits`               | Create a new habit               |
+| View Habits           | GET         | `/habits`               | Read habits                      |
+| Update Habit          | PUT         | `/habits/{id}`          | Modify an existing habit         |
+| Delete Habit          | DELETE      | `/habits/{id}`          | Remove a habit                   |
+| Mark Habit Complete   | POST        | `/habits/{id}/complete` | Create today's completion record |
+| View Today's Progress | GET         | `/progress/today`       | Read today's progress            |
