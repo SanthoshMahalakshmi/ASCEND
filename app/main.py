@@ -63,4 +63,33 @@ def register_user(user: UserCreate):
     connection.close()
 
     return {
-        "message": "User registered successfully."}
+        "message": "User registered successfully."
+    }
+
+@app.get("/users")
+def get_users():
+    connection = get_connection()
+
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT * FROM users")
+
+    rows = cursor.fetchall()
+
+    users = []
+    for row in rows:
+        user = {
+            "id": row[0],
+            "username": row[1],
+            "email": row[2],
+            "mobile": row[3],
+            "created_at": row[4],
+            "updated_at": row[5]
+        }
+        users.append(user)
+        
+    connection.close()
+
+    return {
+        "users": users
+    }
